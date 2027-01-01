@@ -3,6 +3,8 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 
 import { AppDataSource } from "./database/data-source.js";
 import { registerCreateTaskTool } from "./tools/createTask.js";
+import { registerGetTasksTool } from "./tools/getTasks.js";
+import { registerUpdateTaskTool } from "./tools/updateTask.js";
 
 await AppDataSource.initialize();
 
@@ -14,6 +16,8 @@ const server = new McpServer({
 });
 
 registerCreateTaskTool(server);
+registerGetTasksTool(server);
+registerUpdateTaskTool(server);
 
 const transport = new StdioServerTransport();
 

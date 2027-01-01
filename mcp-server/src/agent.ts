@@ -1,10 +1,19 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import readline from "node:readline/promises";
+import { stdin as input, stdout as output } from "node:process";
 
-import { chatWithOllama,  type OllamaMessage, } from "./services/ollama.js";
-
+import { chatWithOllama, type OllamaMessage } from "./services/ollama.js";
 
 async function main() {
+  const rl = readline.createInterface({
+    input,
+    output,
+  });
+
+  const userMessage = await rl.question("\nWhat would you like to do? ");
+
+  rl.close();
   const client = new Client({
     name: "todo-ai-agent",
     version: "1.0.0",
@@ -45,17 +54,14 @@ async function main() {
     console.log("\nTools sent to Qwen:");
     console.log(JSON.stringify(ollamaTools, null, 2));
 
-    const userMessage =
-      "Create a task called Learn Docker with description Understand Docker networking and priority high.";
-
-    const messages = [
+    const messages: OllamaMessage[] = [
       {
-        role: "system" as const,
+        role: "system",
         content:
           "You are an AI task manager. When the user asks to create a task, use the create_task function.",
       },
       {
-        role: "user" as const,
+        role: "user",
         content: userMessage,
       },
     ];
